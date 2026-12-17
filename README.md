@@ -121,7 +121,7 @@ The dataset includes:
 - A process requiring two employees on Mondays.
 - A planned leave scenario that creates a coverage gap.
 
-**Demo scenario:** On 20 January 2027, Brand 01's primary employee and all four floaters are on leave. This demonstrates how the application identifies insufficient coverage and presents the issue to the manager.
+
 
 ## 5. How the Scheduling System Works
 
@@ -304,7 +304,6 @@ I would focus on scalability and scheduling efficiency.
 - Partition generation by pod where dependencies allow.
 - Add database indexes to improve roster and assignment queries.
 - Virtualise large roster tables to improve frontend performance.
-- Introduce a constraint solver such as Google OR-Tools CP-SAT to explore better scheduling solutions.
 - Add authentication, role-based permissions and pod-level approvals.
 
 I would retain the independent validator so that any new scheduling algorithm must still satisfy the same operational rules.
@@ -336,7 +335,6 @@ The application follows these assumptions:
 
 ## 10. Project Structure
 
-```text
 roster-app/
 │
 ├── public/
@@ -391,7 +389,6 @@ roster-app/
 - Alternative roster comparison.
 - Excess staffing detection.
 - Background roster generation.
-- Constraint-solver-based optimisation.
 - Automated frontend and integration testing.
 - Shift-based scheduling.
 
