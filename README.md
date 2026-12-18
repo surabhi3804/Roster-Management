@@ -28,10 +28,10 @@ This application automates monthly roster generation and validates the schedule 
 | Layer | Technology | Purpose |
 |---|---|---|
 | Frontend | React.js | Builds the interactive user interface |
-| Styling | CSS | Provides page layouts and application styling |
+| Styling | JavaScript style objects (.styles.js files) | Keeps page styling separate from page logic |
 | Backend | Node.js | Runs the server-side application |
 | API framework | Express.js | Handles REST API requests and routes |
-| Database | MongoDB | Stores employees, brands, processes, assignments and rosters |
+| Database | MongoDB Atlas | Stores employees, brands, processes, assignments and rosters |
 | ODM | Mongoose | Defines database models and manages MongoDB operations |
 | API communication | REST API | Connects the React frontend with the backend |
 | Frontend hosting | Vercel | Deploys the React application |
@@ -56,10 +56,10 @@ The application follows a three-layer architecture:
 
 ### Employee and Pod Management
 - Create, update and delete employee records.
+- Create, rename and delete pods, and change pod leads.
 - Assign employees to operational pods.
 - Configure preferred weekly-off days.
 - Set maximum daily workload.
-- Assign pod leads.
 - Configure primary and backup process assignments.
 
 ### Brand and Process Management
@@ -79,7 +79,7 @@ The application follows a three-layer architecture:
 - Approve or cancel leave requests.
 - Add and remove public holidays.
 - Review the coverage impact of leave changes.
-- Preserve previous manual roster information when approved leave replaces a roster entry.
+- Preserve previous manual roster information when approved leave replaces a roster entry, and restore it if the leave is cancelled.
 
 ### Monthly Roster Management
 - Generate a roster for a selected month.
@@ -168,7 +168,7 @@ The same validator is used after manual changes, ensuring that manually edited r
 
 ### Step 7: Publish
 
-The manager can publish the roster only when hard conflicts have been resolved. Soft preference warnings can remain.
+The manager can publish the roster only when hard conflicts have been resolved. Soft preference warnings can remain. If a later change (such as a higher minimum staff requirement) creates a hard conflict, a published roster returns to draft.
 
 ## 6. Data Modelling and Relationships
 
